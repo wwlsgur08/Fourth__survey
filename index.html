@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4차 설문조사 (5개 카테고리)</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background:#f4f6f8; color:#333; }
+        .container { max-width: 860px; margin: 40px auto; background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); overflow: hidden; }
+        .header { padding: 20px 28px; background: linear-gradient(135deg,#667eea,#764ba2); color: #fff; }
+        .content { padding: 24px 28px; }
+        h1 { font-size: 22px; font-weight: 700; margin: 0; }
+        h2 { font-size: 18px; margin: 16px 0; }
+        p { line-height: 1.6; }
+        .page { display: none; }
+        .page.active { display: block; }
+        .field { margin: 12px 0 16px; }
+        label { font-weight: 600; display: block; margin-bottom: 6px; }
+        input[type="text"], textarea { width: 100%; padding: 10px 12px; border: 1px solid #d9e1ec; border-radius: 8px; font-size: 14px; }
+        .consent-box { background: #fafbfe; border: 1px solid #e6ebf5; padding: 12px; border-radius: 8px; }
+        .actions { display: flex; gap: 8px; justify-content: flex-end; padding: 16px 28px 24px; }
+        button { border: 0; border-radius: 8px; padding: 10px 16px; background: #667eea; color: #fff; font-weight: 600; cursor: pointer; }
+        button.secondary { background: #c9d1e9; color: #233; }
+        button:disabled { opacity: .6; cursor: not-allowed; }
+        .likert-group { border-left: 4px solid #667eea; padding: 16px 16px; margin: 22px 0; background: #fafbff; border-radius: 6px; }
+        .likert-group .qtext { display:block; margin-bottom: 10px; font-weight: 600; }
+        .likert-scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; }
+        .likert-option { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+        .progress { height: 6px; background: #eef2ff; }
+        .progress > div { height: 6px; background: #667eea; width: 0%; transition: width .3s ease; }
+        .note { color:#666; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>4차 설문조사</h1>
+            <div class="progress"><div id="progressBar"></div></div>
+        </div>
+
+        <form id="surveyForm">
+            <!-- Page 1: 동의 + 익명 닉네임 -->
+            <div id="page1" class="page active">
+                <div class="content">
+                    <h2>연구 참여 동의</h2>
+                    <div class="consent-box">
+                        <p>본 설문은 연구 목적의 통계 분석에만 사용되며, 모든 응답은 익명으로 안전하게 저장됩니다. 언제든 중단하실 수 있습니다.</p>
+                        <label class="note"><input type="checkbox" id="consent" required /> 위 내용을 읽고 동의합니다.</label>
+                    </div>
+                    <div class="field">
+                        <label for="anonymousNickname">익명 닉네임</label>
+                        <input type="text" id="anonymousNickname" name="anonymousNickname" placeholder="예: 별사탕99" required />
+                        <div class="note">매칭을 위해 동일 닉네임을 사용해주세요.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page 2: 5개 카테고리 Likert 질문 -->
+            <div id="page2" class="page">
+                <div class="content">
+                    <h2>핵심 척도 응답</h2>
+                    <p class="note">아래 문항에 대해 해당하는 정도를 선택해주세요. (4점 척도)</p>
+                    <div id="likertContainer"></div>
+                </div>
+            </div>
+
+            <!-- Page 3: 완료 -->
+            <div id="page3" class="page">
+                <div class="content">
+                    <h2>설문 완료</h2>
+                    <p>참여해주셔서 감사합니다. 소중한 답변이 연구에 큰 도움이 됩니다.</p>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="button" id="prevBtn" class="secondary" disabled>이전</button>
+                <button type="button" id="nextBtn">다음</button>
+                <button type="submit" id="submitBtn" style="display:none">제출</button>
+            </div>
+        </form>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
